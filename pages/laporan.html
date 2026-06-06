@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Laporan Kesehatan</title>
+
+<link rel="stylesheet" href="../css/dashboard.css">
+
+<style>
+
+.content-box{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+}
+
+.btn{
+    background:#16a34a;
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#16a34a;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+    text-align:center;
+}
+
+.kop-laporan{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.kop-laporan img{
+    width:80px;
+    margin-bottom:10px;
+}
+
+.kop-laporan h2{
+    margin:0;
+}
+
+.kop-laporan h3{
+    margin:5px 0;
+    color:#666;
+}
+
+@media print{
+
+    .sidebar,
+    .btn,
+    .header{
+        display:none;
+    }
+
+    .main-content{
+        margin:0;
+        width:100%;
+    }
+
+    body{
+        background:white;
+    }
+
+    .content-box{
+        box-shadow:none;
+        padding:0;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo-area">
+        <img src="../assets/alhuda.png">
+        <h2>Al-Huda</h2>
+        <p>Sistem Kesehatan Santri</p>
+    </div>
+
+    <ul class="menu">
+
+        <li>
+            <a href="dashboard.html">🏠 Dashboard</a>
+        </li>
+
+        <li>
+            <a href="santri.html">👩 Data Santri</a>
+        </li>
+
+        <li>
+            <a href="kesehatan.html">🩺 Data Kesehatan</a>
+        </li>
+
+        <li>
+            <a href="obat.html">💊 Data Obat</a>
+        </li>
+
+        <li class="active">
+            <a href="laporan.html">📋 Laporan</a>
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="main-content">
+
+    <div class="header">
+        <h1>Laporan Kesehatan</h1>
+        <p>Riwayat kesehatan seluruh santri.</p>
+    </div>
+
+    <div class="content-box">
+
+        <button class="btn" onclick="window.print()">
+            🖨 Cetak Laporan
+        </button>
+
+        <div class="kop-laporan">
+
+            <img src="../assets/alhuda.png">
+
+            <h2>PONDOK PESANTREN AL-HUDA PUTRI</h2>
+
+            <h3>LAPORAN KESEHATAN SANTRI</h3>
+
+            <hr>
+
+        </div>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Santri</th>
+                    <th>Tanggal</th>
+                    <th>Keluhan</th>
+                    <th>Diagnosa</th>
+                </tr>
+            </thead>
+
+            <tbody id="dataLaporan">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/laporan.js"></script>
+
+</body>
+</html>

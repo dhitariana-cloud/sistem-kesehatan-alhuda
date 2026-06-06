@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Data Kesehatan</title>
+
+<link rel="stylesheet" href="../css/dashboard.css">
+
+<style>
+
+.top-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.btn{
+    background:#16a34a;
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.btn:hover{
+    background:#15803d;
+}
+
+.search{
+    padding:12px;
+    width:250px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.content-box{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#16a34a;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+}
+
+.action{
+    padding:8px 12px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.edit{
+    background:#0ea5e9;
+    color:white;
+}
+
+.hapus{
+    background:#ef4444;
+    color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo-area">
+        <img src="../assets/alhuda.png" alt="">
+        <h2>Al-Huda</h2>
+        <p>Sistem Kesehatan Santri</p>
+    </div>
+
+    <ul class="menu">
+
+        <li>
+            <a href="dashboard.html">🏠 Dashboard</a>
+        </li>
+
+        <li>
+            <a href="santri.html">👩 Data Santri</a>
+        </li>
+
+        <li class="active">
+            <a href="kesehatan.html">🩺 Data Kesehatan</a>
+        </li>
+
+        <li>
+            <a href="obat.html">💊 Data Obat</a>
+        </li>
+
+        <li>
+            <a href="laporan.html">📋 Laporan</a>
+        </li>
+
+        <li>
+            <a href="pengaturan.html">⚙ Pengaturan</a>
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="main-content">
+
+    <div class="header">
+        <h1>Data Kesehatan</h1>
+        <p>Riwayat pemeriksaan dan kesehatan santri.</p>
+    </div>
+
+    <div class="top-bar">
+
+        <button class="btn" onclick="tambahKesehatan()">
+            ➕ Tambah Pemeriksaan
+        </button>
+
+        <input
+            type="text"
+            class="search"
+            placeholder="Cari Data..."
+            onkeyup="cariKesehatan()">
+
+    </div>
+
+    <div class="content-box">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Santri</th>
+                    <th>Tanggal</th>
+                    <th>Keluhan</th>
+                    <th>Diagnosa</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="dataKesehatan">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/app.js"></script>
+
+</body>
+</html>
